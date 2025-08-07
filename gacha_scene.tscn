@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://gnxg256ks4t2"]
+
+[ext_resource type="Script" uid="uid://7xk6gr5ycxel" path="res://gacha_scene.gd" id="1_n4g10"]
+
+[node name="gacha_scene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_n4g10")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.661
+anchor_bottom = 15.993
+offset_right = 3.55994
+offset_bottom = 9.27997
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CoinLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 1.0
+offset_right = 682.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.00830247, 0.00216847, 0.000157109, 1)
+theme_override_font_sizes/font_size = 64
+text = "Ticket"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.155
+anchor_top = 9.55
+anchor_right = 8.63
+anchor_bottom = 13.6
+offset_left = 321.8
+offset_top = -11.0
+offset_right = 336.8
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BackButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "Back
+"
+
+[node name="Gacha1xButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "1 x gacha
+"
+
+[node name="Gacha10xButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "10 x gacha
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 19.125
+anchor_top = 3.275
+anchor_right = 27.2
+anchor_bottom = 14.575
+
+[node name="ResultGrid" type="GridContainer" parent="ScrollContainer"]
+layout_mode = 2
+columns = 5
+
+[connection signal="pressed" from="HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Gacha1xButton" to="." method="_on_gacha_1x_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Gacha10xButton" to="." method="_on_gacha_10x_button_pressed"]

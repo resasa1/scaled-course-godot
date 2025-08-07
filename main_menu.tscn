@@ -1,0 +1,70 @@
+[gd_scene load_steps=5 format=3 uid="uid://cv0rsix148c25"]
+
+[ext_resource type="Script" uid="uid://cj181p7h7mw1n" path="res://main_menu.gd" id="1_el3v4"]
+[ext_resource type="Texture2D" uid="uid://5gg0nivl3seg" path="res://assets/bg1.jpg" id="1_ty3ja"]
+
+[sub_resource type="Animation" id="Animation_ty3ja"]
+resource_name = "intro"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_el3v4"]
+_data = {
+&"intro": SubResource("Animation_ty3ja")
+}
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_el3v4")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.54099, 0.54099, 0.54099, 1)
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 649.0
+texture = ExtResource("1_ty3ja")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 158.0
+offset_right = 718.0
+offset_bottom = 246.0
+theme_override_font_sizes/font_size = 64
+text = "DUMMY"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 186.0
+offset_right = 836.0
+offset_bottom = 550.0
+alignment = 1
+
+[node name="Start" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Start"
+
+[node name="Options" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Options
+"
+
+[node name="Events" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Events"
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_el3v4")
+}
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Events" to="." method="_on_events_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
